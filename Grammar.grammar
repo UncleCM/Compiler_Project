@@ -1,0 +1,53 @@
+# Syntactic Grammar for Calculator Expression Language
+# Phase II: Syntax-Driven Translation
+# BNF Format
+
+<statement>      ::= <var_assign_stmt>
+                   | <list_decl_stmt>
+                   | <list_elem_assign_stmt>
+                   | <expr>
+
+<var_assign_stmt>      ::= VAR '=' <expr>
+
+<list_decl_stmt>       ::= VAR '=' 'list' '[' <expr> ']'
+
+<list_elem_assign_stmt>::= VAR '[' <expr> ']' '=' <expr>
+
+<expr>           ::= <cmp_expr>
+
+<cmp_expr>       ::= <add_expr>
+                   | <cmp_expr> '==' <add_expr>
+                   | <cmp_expr> '!=' <add_expr>
+                   | <cmp_expr> '<'  <add_expr>
+                   | <cmp_expr> '<=' <add_expr>
+                   | <cmp_expr> '>'  <add_expr>
+                   | <cmp_expr> '>=' <add_expr>
+
+<add_expr>       ::= <mul_expr>
+                   | <add_expr> '+' <mul_expr>
+                   | <add_expr> '-' <mul_expr>
+
+<mul_expr>       ::= <pow_expr>
+                   | <mul_expr> '*'  <pow_expr>
+                   | <mul_expr> '/'  <pow_expr>
+                   | <mul_expr> '//' <pow_expr>
+
+<pow_expr>       ::= <unary_expr>
+                   | <unary_expr> '^' <pow_expr>
+
+<unary_expr>     ::= '-' <unary_expr>
+                   | <primary>
+
+<primary>        ::= INT
+                   | REAL
+                   | '(' <expr> ')'
+                   | VAR '[' <expr> ']'
+                   | VAR
+
+# Token type definitions (from Lexical Grammar):
+# INT    ::= [0-9]+
+# REAL   ::= [0-9]+\.[0-9]+([eE][+-]?[0-9]+)? | [0-9]+[eE][+-]?[0-9]+
+# VAR    ::= [a-zA-Z][a-zA-Z0-9_]*
+# list   ::= "list"
+# Operators: + - * / // ^ == != < <= > >= =
+# Delimiters: ( ) [ ]
